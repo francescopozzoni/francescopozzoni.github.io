@@ -1,17 +1,17 @@
 @font-face {
     font-family: 'SourceSansPro';
     font-variant: no-common-ligatures proportional-nums;
-    src: url('fonts/SourceSansPro-Regular.ttf')  format('truetype');
+    src: url('fonts/SourceSansPro-Regular.woff2')  format('woff2');
 }
 
 @font-face {    
     font-family: 'Cardo';
-    src: url('fonts/Cardo-Regular.ttf')  format('truetype');
+    src: url('fonts/Cardo-Regular.woff2')  format('woff2');
 }
 
 @font-face {    
     font-family: 'RobotoMono';
-    src: url('fonts/RobotoMono-Regular.ttf')  format('truetype');
+    src: url('fonts/RobotoMono-Regular.woff2')  format('woff2');
 }
 
 /* indipendent variables */
