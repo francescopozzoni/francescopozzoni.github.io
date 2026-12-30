@@ -1,0 +1,25 @@
+services:
+  # Compila note e pagine in ./docs. Si usa tramite ./site.sh build
+  build:
+    build: ./builder
+    image: website-build
+    profiles: [build]
+    user: "${PUID:-1000}:${PGID:-1000}"
+    network_mode: none
+    environment:
+      IMAGE_MAX_SIZE: ${IMAGE_MAX_SIZE:-1600}
+      IMAGE_QUALITY: ${IMAGE_QUALITY:-80}
+    volumes:
+      - ${SPACE_DIR}:/space:ro
+      - ./site:/site:ro
+      - ./docs:/docs
+
+  # Anteprima sulla porta 8000. Si usa tramite ./site.sh preview
+  preview:
+    image: nginx:alpine
+    container_name: website-preview
+    ports:
+      - "8000:80"
+    volumes:
+      - ./docs:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About this site v2</title>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="/assets/favicon.ico">
+</head>
+<body>
+<div id="preamble" class="status">
+<nav id="navbar"><div id="navbar-inner"><a href="/">HOME</a> &nbsp; <a href="/blog/">BLOG</a></div></nav>
+</div>
+<div id="content" class="content">
+<header>
+<h1 class="title">About this site v2</h1>
+</header>
+<section id="what-changed" class="outline-2">
+<h2>What changed</h2>
+<p>The <a href="/blog/about-this-site">first version</a> of this site was built with Emacs Org mode. This one starts from my notes: I write in <a href="https://silverbullet.md/">SilverBullet</a>, and <a href="https://pandoc.org/">pandoc</a> turns the notes that I want to share into web pages. The look is still the old one.</p>
+<p>I choose Markdown over Emacs Org as I feel that nowadays with the raise of agentic AI the markdown is becoming more and more a standard. Silverbullet is just a mere tool that allows me to manage my files in a cool way. I can easily switch with Obsidian or other vaults but the fact that I have my own instance on my home server works great at the moment.</p>
+</section>
+<section id="from-a-note-to-a-page" class="outline-2">
+<h2>From a note to a page</h2>
+<p>A post is a normal note that lives next to all the others. What makes it public are a few lines at the top:</p>
+<pre class="yaml"><code>tags: blog
+status: published
+date: 2026-12-30</code></pre>
+<p>The tag decides the section of the site, the status decides if the note goes online. Everything else stays private. The address comes from the name of the note, so this one ends up in <code>/blog/about-this-site-v2</code>.</p>
+<p>This also means that I can add new sections, for example one for recipes, just by using another tag.</p>
+</section>
+<section id="how-it-is-built" class="outline-2">
+<h2>How it is built</h2>
+<p>Everything that is not a note (home page, template, style and build script) is in the Github <a href="https://github.com/francescopozzoni/francescopozzoni.github.io">repository</a> of the site. A small Python script runs in a Docker container and does the following:</p>
+<ul>
+<li>it picks the published notes and converts them to HTML with pandoc</li>
+<li>it fixes the links between notes and removes the ones that point to private notes</li>
+<li>it resizes the images, converts them to WebP and removes their metadata, like the GPS position</li>
+<li>it creates the lists of posts and the menu</li>
+</ul>
+<p>One command builds the site, one shows me a preview and one publishes it.</p>
+</section>
+<section id="how-it-is-hosted" class="outline-2">
+<h2>How it is hosted</h2>
+<p>This part did not change: the site is still on Github Pages, as explained in <a href="/blog/github-pages-plus-google-domain">this post</a>. The only difference here is that Google Domain no longer exists so I’m using the most famous registrar service in my country (aruba.it), not the cheapest but it works.</p>
+</section>
+
+</div>
+<div id="postamble" class="status">
+<footer>
+<div class="metadata-container"><div class="created-on">Created on: <span class="created-date">2026-12-30</span></div></div>
+<div class="license-container">
+<a rel="validator" href="https://validator.w3.org/check?uri=referer"><img alt="W3 validator" src="/assets/valid_html_blue.png"></a>
+<a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/"><img alt="Creative Commons Licence" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/80x15.png"></a>
+<div class="author">2022 - 2026 Francesco Pozzoni.</div>
+</div>
+</footer>
+</div>
+</body>
+</html>
